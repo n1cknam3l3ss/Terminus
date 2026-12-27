@@ -48,6 +48,14 @@ RemoteCall path with the x1 24A446 thread offsets shifted by -0x10. RemoteCall
 and the overlay window were verified on the exact build (`getpid` returns 37,
 `overlay=PASS`).
 
+The `iPhone16,2` / `24A437` profile is runtime-validated on iPhone 15 Pro Max
+(8 GB RAM). It shares the H16 ANE geometry with the `24A446` profile and the
+39-bit `0xfffffff...` kernel VA layout, and caps the KASLR squeeze hold at
+2 GiB so memory pressure does not jetsam the app before slide recovery.
+`KASLR RESOLVED`, `CLEAN_READ PASS`, `KWRITE PASS` (unaligned, cross-qword,
+neighbors preserved, exact relay restore) and `KRW_API PROBE PASS`
+(`capabilities=0xbff`) were all verified on the exact build.
+
 ## ANE parser bug
 
 ANE models describe their inputs and outputs as numbered planes. As of iOS
